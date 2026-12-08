@@ -1,0 +1,56 @@
+{
+	"name": "n8n-nodes-facturalo",
+	"version": "1.0.0",
+	"description": "Official n8n community node for Facturalo — Peruvian electronic invoicing (SUNAT), despatch guides, RUC/DNI and CUBSO product lookup",
+	"license": "MIT",
+	"homepage": "https://www.facturalo.pe",
+	"keywords": [
+		"n8n-community-node-package",
+		"facturalo",
+		"sunat",
+		"factura electronica",
+		"peru",
+		"invoicing"
+	],
+	"author": {
+		"name": "Facturalo",
+		"email": "contacto@facturalo.pe"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/facturalo-pe/n8n-nodes-facturalo.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"smoke": "npm run build && node scripts/smoke-node.mjs"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/FacturaloApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Facturalo/Facturalo.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

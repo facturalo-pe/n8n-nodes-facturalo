@@ -1,0 +1,8 @@
+node_modules
+n8n-runtime
+.n8n-user
+.n8n-test-*
+.venv-build
+*.tgz
+.git
+scripts

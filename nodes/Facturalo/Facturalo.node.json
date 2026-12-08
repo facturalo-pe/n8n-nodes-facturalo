@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-facturalo.facturalo",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://docs.facturalo.pe"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://docs.facturalo.pe"
+			}
+		]
+	}
+}
