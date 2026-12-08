@@ -30,6 +30,10 @@
 		"prepublishOnly": "n8n-node prerelease",
 		"smoke": "npm run build && node scripts/smoke-node.mjs"
 	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
 	"files": [
 		"dist"
 	],
