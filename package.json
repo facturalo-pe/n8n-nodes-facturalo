@@ -1,6 +1,7 @@
 {
 	"name": "n8n-nodes-facturalo",
 	"version": "1.0.0",
+	"packageManager": "pnpm@10.30.2",
 	"description": "Official n8n community node for Facturalo — Peruvian electronic invoicing (SUNAT), despatch guides, RUC/DNI and CUBSO product lookup",
 	"license": "MIT",
 	"homepage": "https://www.facturalo.pe",
@@ -56,5 +57,14 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"cpu-features",
+			"eslint-plugin-n8n-nodes-base",
+			"isolated-vm",
+			"ssh2",
+			"unrs-resolver"
+		]
 	}
 }

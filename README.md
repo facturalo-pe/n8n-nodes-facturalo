@@ -60,8 +60,8 @@ Use **Search SUNAT Product Code** to fill `codigoProductoSunat` on invoice items
 
 ```bash
 cd n8n
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Opens a local n8n with this node loaded. Docs: [create nodes](https://docs.n8n.io/integrations/creating-nodes/).
