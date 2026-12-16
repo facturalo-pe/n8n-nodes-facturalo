@@ -1,10 +1,13 @@
 # n8n-nodes-facturalo
 
-Official [n8n](https://n8n.io/) community node for [Facturalo](https://www.facturalo.pe) — emit Peruvian electronic invoices, boletas, credit/debit notes and despatch guides to SUNAT, plus RUC/DNI and CUBSO product lookups.
+Official [n8n](https://n8n.io/) community node for [Facturalo](https://www.facturalo.pe) — emit Peruvian electronic invoices, boletas, credit/debit notes and despatch guides to SUNAT, plus RUC/DNI and SUNAT product code lookups.
 
 ## Installation
 
-Follow the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+This is a **verified community node**.
+
+- **n8n Cloud**: search for **Facturalo** in the nodes panel and drag it into your workflow. If it doesn't show up, an instance owner must enable *Verified Community Nodes* in the Admin Panel.
+- **Self-hosted**: follow the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 Package name: `n8n-nodes-facturalo`
 
@@ -52,9 +55,10 @@ Series `T…` = remitente (09), `V…` = transportista (31).
 | Lookup DNI / RUC / establishments / representatives | `GET /consulta/…` |
 | Exchange Rate | `GET /consulta/tipo-cambio` |
 | Search SUNAT Product Code | `GET /catalogos/productos-sunat` |
+| Validate SUNAT Product Code | `GET /catalogos/productos-sunat/{codigo}` |
 | Plate / SOAT / Driver License | `GET /consulta/placa…`, `/consulta/licencia…` |
 
-Use **Search SUNAT Product Code** to fill `codigoProductoSunat` on invoice items (CUBSO / UNSPSC 8 digits).
+Use **Search SUNAT Product Code** to fill `codigoProductoSunat` on invoice items (8 digits, Catálogo N.° 25 de SUNAT), and **Validate SUNAT Product Code** to check one: from 1 January 2027 SUNAT rejects invoices with a code that is not in the catalog (error 3496).
 
 ## Local development
 

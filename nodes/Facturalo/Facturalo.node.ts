@@ -12,7 +12,7 @@ export class Facturalo implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Emit Peruvian electronic invoices, credit/debit notes and despatch guides to SUNAT, plus RUC/DNI and CUBSO lookups',
+			'Emit Peruvian electronic invoices, credit/debit notes and despatch guides to SUNAT, plus RUC/DNI and SUNAT product code lookups',
 		defaults: {
 			name: 'Facturalo',
 		},

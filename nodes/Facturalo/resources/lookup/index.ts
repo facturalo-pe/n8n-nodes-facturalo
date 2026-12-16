@@ -78,9 +78,23 @@ export const lookupDescription: INodeProperties[] = [
 				value: 'sunatProduct',
 				action: 'Search SUNAT product code',
 				description:
-					'Semantic search over CUBSO / UNSPSC (8 digits) from a product description',
+					'Find the 8-digit SUNAT product code (Catálogo N.° 25 de SUNAT) from a product description',
 				routing: {
 					request: { method: 'GET', url: '/catalogos/productos-sunat' },
+					output: unwrapData,
+				},
+			},
+			{
+				name: 'Validate SUNAT Product Code',
+				value: 'sunatProductValidate',
+				action: 'Validate a SUNAT product code',
+				description:
+					'Check that an 8-digit code exists in Catálogo N.° 25 de SUNAT (from 2027 SUNAT rejects invalid codes, error 3496)',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/catalogos/productos-sunat/{{ encodeURIComponent($parameter.codigoProductoSunat) }}',
+					},
 					output: unwrapData,
 				},
 			},
@@ -164,9 +178,19 @@ export const lookupDescription: INodeProperties[] = [
 		required: true,
 		default: '',
 		placeholder: 'laptop core i5',
-		description: 'Product or service description to search in CUBSO',
+		description: 'Product or service description to search in Catálogo N.° 25 de SUNAT',
 		displayOptions: { show: { ...showLookup, operation: ['sunatProduct'] } },
 		routing: { send: { type: 'query', property: 'q' } },
+	},
+	{
+		displayName: 'SUNAT Product Code',
+		name: 'codigoProductoSunat',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: '43211503',
+		description: '8-digit code from Catálogo N.° 25 de SUNAT',
+		displayOptions: { show: { ...showLookup, operation: ['sunatProductValidate'] } },
 	},
 	{
 		displayName: 'Type',
