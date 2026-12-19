@@ -24,6 +24,14 @@ The token is sent in `Authorization` **without** the `Bearer` prefix (Facturalo 
 
 ## Resources
 
+### Account
+
+| Operation | API |
+| --- | --- |
+| Get Balance | `GET /saldo` |
+
+Returns the company balance (`saldo`, in soles without IGV), the documents used this month (`plan.usadosMes` of `plan.cupoMes`) and `disponibles`: how many documents it can still issue in production (`null` = no limit). If `puedeEmitir` is `false`, `motivo.codigo` says why (`SALDO_INSUFICIENTE`, `QUOTA_EXCEEDED`…). Use it in a scheduled workflow to get a warning before the balance runs out; top-ups are made in the console (`recargarUrl`).
+
 ### Document
 
 | Operation | API |
