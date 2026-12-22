@@ -66,7 +66,7 @@ Series `T…` = remitente (09), `V…` = transportista (31).
 | Validate SUNAT Product Code | `GET /catalogos/productos-sunat/{codigo}` |
 | Plate / SOAT / Driver License | `GET /consulta/placa…`, `/consulta/licencia…` |
 
-Use **Search SUNAT Product Code** to fill `codigoProductoSunat` on invoice items (8 digits, Catálogo N.° 25 de SUNAT), and **Validate SUNAT Product Code** to check one: from 1 January 2027 SUNAT rejects invoices with a code that is not in the catalog (error 3496).
+Use **Search SUNAT Product Code** to fill `codigoProductoSunat` on invoice items (8 digits, Catálogo N.° 25 de SUNAT), and **Validate SUNAT Product Code** to check one: SUNAT flags a code that is not in the catalog (3496) and will reject the invoice from 1 January 2028.
 
 ## Local development
 

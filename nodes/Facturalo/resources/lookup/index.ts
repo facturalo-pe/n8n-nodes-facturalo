@@ -89,7 +89,7 @@ export const lookupDescription: INodeProperties[] = [
 				value: 'sunatProductValidate',
 				action: 'Validate a SUNAT product code',
 				description:
-					'Check that an 8-digit code exists in Catálogo N.° 25 de SUNAT (from 2027 SUNAT rejects invalid codes, error 3496)',
+					'Check that an 8-digit code exists in Catálogo N.° 25 de SUNAT (SUNAT flags invalid codes, error 3496, and rejects them from 2028)',
 				routing: {
 					request: {
 						method: 'GET',
